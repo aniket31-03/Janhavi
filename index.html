@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Janhavi ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family: 'Segoe UI', sans-serif;
+color:white;
+text-align:center;
+height:100vh;
+overflow:hidden;
+background:black;
+background-size:cover;
+background-position:center;
+transition: background-image 2s ease-in-out;
+}
+
+.overlay{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.55);
+}
+
+.container{
+position:relative;
+top:50%;
+transform:translateY(-50%);
+padding:20px;
+z-index:2;
+}
+
+h1{
+font-size:38px;
+margin-bottom:20px;
+}
+
+p{
+font-size:20px;
+max-width:650px;
+margin:auto;
+line-height:1.6;
+}
+
+button{
+margin-top:25px;
+padding:14px 28px;
+font-size:18px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+background:#ff2d55;
+color:white;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+background:#ff4f70;
+}
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:18px;
+color:rgba(255,0,90,0.7);
+animation: floatUp 7s linear infinite;
+pointer-events:none;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);opacity:0;}
+20%{opacity:1;}
+100%{transform:translateY(-100vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+<h1>Janhavi...</h1>
+
+<p>
+When death stands beside me, asking for my hand,<br>
+I would beg for your glance as my final wish.<br><br>
+
+Heaven or hell, I believe in neither <br>
+but your image engraved on my retina before I go blind forever
+would be my heaven.<br><br>
+
+Everything else… is just hell for my soul.<br><br>
+
+ --Aniket
+</p>
+
+<button onclick="alert('You just made Aniket the happiest person alive ❤️')">
+BE MY VALENTINE
+</button>
+
+</div>
+
+<audio id="bgmusic" autoplay loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.body.addEventListener('click', function(){
+document.getElementById('bgmusic').play();
+});
+
+const images=[
+"pic1.jpg",
+"pic2.jpg",
+"pic3.jpg"
+];
+
+let i=0;
+function changeBg(){
+document.body.style.backgroundImage="url('"+images[i]+"')";
+i=(i+1)%images.length;
+}
+changeBg();
+setInterval(changeBg,6000);
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(5+Math.random()*5)+"s";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},9000);
+}
+setInterval(createHeart,900);
+</script>
+
+</body>
+</html>
